@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MB Blood Bank | রক্তদান ও মানবিক সেবা প্ল্যাটফর্ম</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: rgba(255, 255, 255, 0.85);
+      --surface-solid: #ffffff;
+      --primary: #d90429;
+      --primary-dark: #9b001c;
+      --primary-soft: rgba(217, 4, 41, 0.1);
+      --secondary: #1d3557;
+      --text: #1b1f2a;
+      --muted: #64748b;
+      --success: #16a34a;
+      --border: rgba(226, 232, 240, 0.9);
+      --shadow-3d: 0 14px 30px -10px rgba(217, 4, 41, 0.18), 0 6px 14px -6px rgba(15, 23, 42, 0.08);
+      --shadow-card: 0 10px 25px -5px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Hind Siliguri', sans-serif;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 10% 10%, rgba(217, 4, 41, 0.09), transparent 35%),
+        radial-gradient(circle at 90% 15%, rgba(29, 53, 87, 0.08), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 92px;
+    }
+
+    /* App Container */
+    .app-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: var(--shadow-card);
+      position: sticky;
+      top: 10px;
+      z-index: 40;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .blood-drop-3d {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #ff2a4b, #a8001d);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 20px;
+      box-shadow: 0 8px 18px rgba(217, 4, 41, 0.35), inset 0 2px 3px rgba(255, 255, 255, 0.45);
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--primary-dark);
+    }
+
+    .brand span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+      position: relative;
+    }
+
+    .badge-dot {
+      position: absolute;
+      top: 7px;
+      right: 8px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    /* Views */
+    .view {
+      display: none;
+      animation: fadeUp 0.25s ease;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Banner */
+    .hero-card {
+      margin-top: 16px;
+      padding: 20px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #d90429 0%, #8d021f 100%);
+      color: #fff;
+      box-shadow: var(--shadow-3d);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      right: -35px;
+      bottom: -45px;
+    }
+
+    .hero-card h2 {
+      font-size: 1.25rem;
+      margin-bottom: 4px;
+    }
+
+    .hero-card p {
+      font-size: 0.9rem;
+      opacity: 0.92;
+      margin-bottom: 14px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      gap: 10px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-white {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-primary {
+      background: linear-gradient(145deg, #e60a32, #b30021);
+      color: #fff;
+      width: 100%;
+      padding: 12px;
+      box-shadow: 0 8px 18px rgba(217, 4, 41, 0.25);
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .stat-card .num {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .stat-card .label {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Quick Actions */
+    .section-title {
+      margin: 20px 0 10px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .quick-item {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 8px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.15s ease;
+    }
+
+    .quick-item:hover {
+      transform: translateY(-2px);
+    }
+
+    .quick-item .q-icon {
+      width: 40px;
+      height: 40px;
+      margin: 0 auto 6px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+    }
+
+    .quick-item span {
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: block;
+    }
+
+    /* Cards & Forms */
+    .card {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-top: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .blood-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .chip {
+      padding: 6px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.9rem;
+      background: #f8fafc;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    /* Donor Card */
+    .donor-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      margin-top: 10px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .donor-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .group-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      background: linear-gradient(145deg, #ff2e4c, #b5001e);
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.05rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(217, 4, 41, 0.25);
+    }
+
+    .donor-info h4 {
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .donor-info p {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .status-pill {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .status-pill.busy {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .call-btn {
+      text-decoration: none;
+      background: #ecfdf5;
+      color: #059669;
+      border: 1px solid #a7f3d0;
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Emergency Request Item */
+    .req-card {
+      border-left: 4px solid var(--primary);
+    }
+
+    .req-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .urgent-tag {
+      background: #fee2e2;
+      color: #b91c1c;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 8px;
+    }
+
+    /* Profile & Toggle */
+    .profile-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      background: var(--secondary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .switch-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 496px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 8px 4px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
+      z-index: 50;
+    }
+
+    .nav-item {
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 4px 0;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+    }
+
+    .nav-item .n-icon {
+      font-size: 1.15rem;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      place-items: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: grid;
+    }
+
+    .modal-box {
+      background: #fff;
+      width: 100%;
+      max-width: 440px;
+      border-radius: 22px;
+      padding: 18px;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .close-btn {
+      border: none;
+      background: #f1f5f9;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="blood-drop-3d">🩸</div>
+        <div>
+          <h1>MB Blood Bank</h1>
+          <span>আপনার নিকটবর্তী রক্তদাতা খুঁজুন</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" onclick="openModal('loginModal')" title="লগইন">🔐</button>
+        <button class="icon-btn" onclick="switchView('noticeView', document.querySelectorAll('.nav-item')[3])" title="নোটিফিকেশন">
+          🔔<span class="badge-dot"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 1. HOME VIEW -->
+    <section id="homeView" class="view active">
+      <div class="hero-card">
+        <h2>এক ব্যাগ রক্ত, একটি নতুন জীবন</h2>
+        <p>সারা বাংলাদেশের জেলা ও উপজেলা পর্যায়ে দ্রুত রক্তদাতা ও অ্যাম্বুলেন্স সেবা পান।</p>
+        <div class="hero-cta-row">
+          <button class="btn btn-white" onclick="switchView('donorView', document.querySelectorAll('.nav-item')[1])">🔍 রক্তদাতা খুঁজুন</button>
+          <button class="btn btn-glass" onclick="openModal('registerModal')">➕ ডোনার নিবন্ধন</button>
+        </div>
+      </div>
+
+      <!-- Live Counters -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="num" id="statTotalDonors">1,248</div>
+          <div class="label">মোট রক্তদাতা সংখ্যা</div>
+        </div>
+        <div class="stat-card">
+          <div class="num" id="statActiveDonors">892</div>
+          <div class="label">Active Donor সংখ্যা</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">3,410</div>
+          <div class="label">মোট রক্তদান সংখ্যা</div>
+        </div>
+        <div class="stat-card">
+          <div class="num" id="statEmergency">04</div>
+          <div class="label">জরুরি রক্তের অনুরোধ</div>
+        </div>
+      </div>
+
+      <!-- Quick Menu -->
+      <div class="section-title">দ্রুত সেবাসমূহ</div>
+      <div class="quick-grid">
+        <div class="quick-item" onclick="switchView('donorView', document.querySelectorAll('.nav-item')[1])">
+          <div class="q-icon">🩸</div>
+          <span>রক্তদাতা খুঁজুন</span>
+        </div>
+        <div class="quick-item" onclick="openModal('registerModal')">
+          <div class="q-icon">📝</div>
+          <span>ডোনার নিবন্ধন</span>
+        </div>
+        <div class="quick-item" onclick="switchView('requestView', document.querySelectorAll('.nav-item')[2])">
+          <div class="q-icon">🚨</div>
+          <span>জরুরি অনুরোধ</span>
+        </div>
+        <div class="quick-item" onclick="openModal('ambulanceModal')">
+          <div class="q-icon">🚑</div>
+          <span>অ্যাম্বুলেন্স সেবা</span>
+        </div>
+        <div class="quick-item" onclick="openModal('fundModal')">
+          <div class="q-icon">🤝</div>
+          <span>MB মানবতা ফান্ড</span>
+        </div>
+        <div class="quick-item" onclick="openModal('rankingModal')">
+          <div class="q-icon">🏆</div>
+          <span>সেরা রক্তদাতা</span>
+        </div>
+      </div>
+
+      <!-- Recent Emergency Preview -->
+      <div class="section-title">
+        <span>সাম্প্রতিক জরুরি অনুরোধ</span>
+        <small style="color: var(--primary); cursor:pointer;" onclick="switchView('requestView', document.querySelectorAll('.nav-item')[2])">সব দেখুন</small>
+      </div>
+      <div id="homeEmergencyPreview"></div>
+    </section>
+
+    <!-- 2. DONOR SEARCH VIEW -->
+    <section id="donorView" class="view">
+      <div class="card">
+        <h3>রক্তদাতা খুঁজুন</h3>
+        <div class="blood-chips" id="bloodGroupFilter">
+          <button class="chip active" data-group="ALL">সব গ্রুপ</button>
+          <button class="chip" data-group="A+">A+</button>
+          <button class="chip" data-group="A-">A-</button>
+          <button class="chip" data-group="B+">B+</button>
+          <button class="chip" data-group="B-">B-</button>
+          <button class="chip" data-group="AB+">AB+</button>
+          <button class="chip" data-group="AB-">AB-</button>
+          <button class="chip" data-group="O+">O+</button>
+          <button class="chip" data-group="O-">O-</button>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-row-2">
+            <select id="filterDivision">
+              <option value="">সব বিভাগ</option>
+              <option value="রংপুর">রংপুর</option>
+              <option value="ঢাকা">ঢাকা</option>
+              <option value="চট্টগ্রাম">চট্টগ্রাম</option>
+              <option value="রাজশাহী">রাজশাহী</option>
+              <option value="খুলনা">খুলনা</option>
+              <option value="সিলেট">সিলেট</option>
+              <option value="বরিশাল">বরিশাল</option>
+              <option value="ময়মনসিংহ">ময়মনসিংহ</option>
+            </select>
+            <input type="text" id="filterDistrict" placeholder="জেলা লিখুন (যেমন: রংপুর)" />
+          </div>
+          <input type="text" id="filterUpazila" placeholder="উপজেলা লিখুন (যেমন: গঙ্গাচড়া)" />
+        </div>
+      </div>
+
+      <div id="donorList"></div>
+    </section>
+
+    <!-- 3. EMERGENCY BLOOD REQUEST VIEW -->
+    <section id="requestView" class="view">
+      <div class="card">
+        <h3>🚨 জরুরি রক্তের অনুরোধ পাঠান</h3>
+        <p style="font-size:0.84rem; color:var(--muted); margin-bottom:10px;">
+          তথ্য জমা দিলে সংশ্লিষ্ট এলাকার ডোনার ও অ্যাডমিনদের কাছে নোটিফিকেশন পৌঁছে যাবে।
+        </p>
+        <form id="emergencyForm" class="form-grid">
+          <input type="text" id="reqPatient" placeholder="রোগীর নাম" required />
+          <div class="form-row-2">
+            <select id="reqGroup" required>
+              <option value="">রক্তের গ্রুপ</option>
+              <option>A+</option><option>A-</option>
+              <option>B+</option><option>B-</option>
+              <option>AB+</option><option>AB-</option>
+              <option>O+</option><option>O-</option>
+            </select>
+            <input type="number" id="reqBags" min="1" max="10" placeholder="কত ব্যাগ প্রয়োজন" required />
+          </div>
+          <input type="text" id="reqHospital" placeholder="হাসপাতালের নাম ও ঠিকানা" required />
+          <div class="form-row-2">
+            <input type="text" id="reqDistrict" placeholder="জেলা" required />
+            <input type="text" id="reqUpazila" placeholder="উপজেলা" required />
+          </div>
+          <div class="form-row-2">
+            <input type="tel" id="reqPhone" placeholder="যোগাযোগের মোবাইল নম্বর" required />
+            <select id="reqUrgency">
+              <option value="অতি জরুরি">অতি জরুরি (এখনই)</option>
+              <option value="আজকের মধ্যে">আজকের মধ্যে</option>
+              <option value="আগামীকাল">আগামীকাল</option>
+            </select>
+          </div>
+          <textarea id="reqNote" rows="2" placeholder="রোগীর সমস্যা বা বিস্তারিত বিবরণ..."></textarea>
+          <button type="submit" class="btn btn-primary">জরুরি অনুরোধ প্রকাশ করুন</button>
+        </form>
+      </div>
+
+      <div class="section-title">চলমান জরুরি রক্তের অনুরোধ</div>
+      <div id="emergencyList"></div>
+    </section>
+
+    <!-- 4. NOTICE VIEW -->
+    <section id="noticeView" class="view">
+      <div class="section-title">🔔 নোটিফিকেশন ও ঘোষণা</div>
+      <div class="card">
+        <h4>🚨 জরুরি O+ রক্তের প্রয়োজন</h4>
+        <p style="font-size:0.85rem; color:var(--muted);">রংপুর মেডিকেল কলেজ হাসপাতাল • ২ ব্যাগ রক্ত প্রয়োজন</p>
+      </div>
+      <div class="card">
+        <h4>🗓️ রক্তদানের রিমাইন্ডার</h4>
+        <p style="font-size:0.85rem; color:var(--muted);">আপনার শেষ রক্তদানের ১২০ দিন পূর্ণ হয়েছে। আপনি এখন পুনরায় রক্তদানের জন্য উপযুক্ত।</p>
+      </div>
+      <div class="card">
+        <h4>📢 ভলান্টিয়ার নিয়োগ বিজ্ঞপ্তি</h4>
+        <p style="font-size:0.85rem; color:var(--muted);">দেশের প্রতিটি উপজেলায় MB Blood Bank ভলান্টিয়ার টিম গঠন চলছে।</p>
+      </div>
+    </section>
+
+    <!-- 5. PROFILE / DONOR DASHBOARD VIEW -->
+    <section id="profileView" class="view">
+      <div class="card">
+        <div class="profile-head">
+          <div class="avatar">MA</div>
+          <div>
+            <h3>মনির আহমেদ শাকিব</h3>
+            <p style="font-size:0.85rem; color:var(--muted);">রক্তের গ্রুপ: <strong style="color:var(--primary);">B+</strong> • গঙ্গাচড়া, রংপুর</p>
+            <span class="status-pill" id="myStatusBadge">Available for Donation</span>
+          </div>
+        </div>
+
+        <div class="switch-row">
+          <div>
+            <strong>Availability ON/OFF</strong>
+            <div style="font-size:0.8rem; color:var(--muted);">জরুরি প্রয়োজনে আপনাকে সার্চে দেখাবে</div>
+          </div>
+          <input type="checkbox" id="availabilityToggle" checked style="width:22px; height:22px; accent-color:var(--primary);" />
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="num">০৬ বার</div>
+          <div class="label">মোট রক্তদান</div>
+        </div>
+        <div class="stat-card">
+          <div class="num" style="font-size:1.05rem;">১৫ জুলাই ২০২৬</div>
+          <div class="label">শেষ রক্তদানের তারিখ</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h4>🪪 ডিজিটাল ডোনার আইডি ও QR Code</h4>
+        <p style="font-size:0.84rem; color:var(--muted); margin:6px 0 12px;">
+          Donor ID: <strong>MBB-BD-2026-0148</strong> • পরবর্তী সম্ভাব্য তারিখ: <strong>১৩ নভেম্বর ২০২৬</strong>
+        </p>
+        <div style="display:flex; gap:10px;">
+          <button class="btn btn-primary" onclick="openModal('certificateModal')">🎖️ সার্টিফিকেট ও QR দেখুন</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Bottom Navigation (5 Menus) -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" onclick="switchView('homeView', this)">
+      <span class="n-icon">🏠</span>
+      <span>Home</span>
+    </button>
+    <button class="nav-item" onclick="switchView('donorView', this)">
+      <span class="n-icon">🩸</span>
+      <span>Donor</span>
+    </button>
+    <button class="nav-item" onclick="switchView('requestView', this)">
+      <span class="n-icon">🚨</span>
+      <span>Request</span>
+    </button>
+    <button class="nav-item" onclick="switchView('noticeView', this)">
+      <span class="n-icon">🔔</span>
+      <span>Notice</span>
+    </button>
+    <button class="nav-item" onclick="switchView('profileView', this)">
+      <span class="n-icon">👤</span>
+      <span>Profile</span>
+    </button>
+  </nav>
+
+  <!-- Donor Registration Modal -->
+  <div id="registerModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3>🩸 রক্তদাতা হিসেবে নিবন্ধন</h3>
+        <button class="close-btn" onclick="closeModal('registerModal')">✕</button>
+      </div>
+      <form id="donorRegForm" class="form-grid">
+        <input type="text" id="regName" placeholder="সম্পূর্ণ নাম" required />
+        <input type="tel" id="regPhone" placeholder="মোবাইল নম্বর" required />
+        <input type="email" id="regEmail" placeholder="জিমেইল (ঐচ্ছিক)" />
+        <div class="form-row-2">
+          <select id="regGroup" required>
+            <option value="">রক্তের গ্রুপ</option>
+            <option>A+</option><option>A-</option>
+            <option>B+</option><option>B-</option>
+            <option>AB+</option><option>AB-</option>
+            <option>O+</option><option>O-</option>
+          </select>
+          <select id="regDivision" required>
+            <option value="">বিভাগ</option>
+            <option>রংপুর</option><option>ঢাকা</option><option>চট্টগ্রাম</option>
+            <option>রাজশাহী</option><option>খুলনা</option><option>সিলেট</option>
+            <option>বরিশাল</option><option>ময়মনসিংহ</option>
+          </select>
+        </div>
+        <div class="form-row-2">
+          <input type="text" id="regDistrict" placeholder="জেলা" required />
+          <input type="text" id="regUpazila" placeholder="উপজেলা" required />
+        </div>
+        <input type="text" id="regAddress" placeholder="বিস্তারিত ঠিকানা" />
+        <div class="form-row-2">
+          <input type="date" id="regLastDate" title="সর্বশেষ রক্তদানের তারিখ" />
+          <input type="number" id="regCount" min="0" placeholder="কতবার রক্ত দিয়েছেন" />
+        </div>
+        <label style="font-size:0.82rem; display:flex; gap:8px; align-items:center;">
+          <input type="checkbox" required style="width:16px; height:16px;" />
+          আমি স্বেচ্ছায় রক্তদানে সম্মত এবং তথ্য সঠিক।
+        </label>
+        <button type="submit" class="btn btn-primary">নিবন্ধন সম্পন্ন করুন</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Ambulance Modal -->
+  <div id="ambulanceModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3>🚑 জরুরি অ্যাম্বুলেন্স সেবা</h3>
+        <button class="close-btn" onclick="closeModal('ambulanceModal')">✕</button>
+      </div>
+      <div class="card" style="margin-top:0;">
+        <h4>রংপুর সদর অ্যাম্বুলেন্স সার্ভিস</h4>
+        <p style="font-size:0.84rem; color:var(--muted);">চালক: মোঃ রফিকুল ইসলাম • গঙ্গাচড়া, রংপুর</p>
+        <a href="tel:01700000001" class="call-btn" style="display:inline-block; margin-top:8px;">📞 কল করুন (01700-000001)</a>
+      </div>
+      <div class="card">
+        <h4>ঢাকা মেডিকেল ICU অ্যাম্বুলেন্স</h4>
+        <p style="font-size:0.84rem; color:var(--muted);">চালক: মোঃ কামাল হোসেন • শাহবাগ, ঢাকা</p>
+        <a href="tel:01700000002" class="call-btn" style="display:inline-block; margin-top:8px;">📞 কল করুন (01700-000002)</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Humanity Fund Modal -->
+  <div id="fundModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3>🤝 MB মানবতা ফান্ড</h3>
+        <button class="close-btn" onclick="closeModal('fundModal')">✕</button>
+      </div>
+      <p style="font-size:0.86rem; color:var(--muted); margin-bottom:10px;">
+        অসহায় ও দরিদ্র রোগীদের জরুরি চিকিৎসা ও রক্তের ক্রস-ম্যাচিং সহায়তার জন্য স্বচ্ছ মানবিক তহবিল।
+      </p>
+      <div class="stats-grid" style="margin-top:0;">
+        <div class="stat-card">
+          <div class="num">৳ ১,৪৫,০০০</div>
+          <div class="label">মোট সংগ্রহ</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">৳ ৯৮,৫০০</div>
+          <div class="label">মোট ব্যয় (স্বচ্ছ হিসাব)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ranking Modal -->
+  <div id="rankingModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3>🏆 সেরা রক্তদাতা তালিকা</h3>
+        <button class="close-btn" onclick="closeModal('rankingModal')">✕</button>
+      </div>
+      <div class="card" style="margin-top:0;">
+        <strong>🥇 ১. তানভীর আহমেদ (O-)</strong>
+        <p style="font-size:0.82rem; color:var(--muted);">মোট রক্তদান: ১৮ বার • রংপুর</p>
+      </div>
+      <div class="card">
+        <strong>🥈 ২. সাদিয়া ইসলাম (A+)</strong>
+        <p style="font-size:0.82rem; color:var(--muted);">মোট রক্তদান: ১৫ বার • ঢাকা</p>
+      </div>
+      <div class="card">
+        <strong>🥉 ৩. মাহমুদুল হাসান (B+)</strong>
+        <p style="font-size:0.82rem; color:var(--muted);">মোট রক্তদান: ১৩ বার • চট্টগ্রাম</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Certificate & QR Modal -->
+  <div id="certificateModal" class="modal-backdrop">
+    <div class="modal-box" style="text-align:center;">
+      <div class="modal-top">
+        <h3>🎖️ রক্তদাতা সম্মাননা ও QR ID</h3>
+        <button class="close-btn" onclick="closeModal('certificateModal')">✕</button>
+      </div>
+      <div style="border:2px dashed var(--primary); border-radius:18px; padding:16px; background:#fffafa;">
+        <h4 style="color:var(--primary);">MB BLOOD BANK</h4>
+        <p style="font-size:0.82rem; color:var(--muted);">Certificate of Appreciation</p>
+        <h3 style="margin:8px 0;">মনির আহমেদ শাকিব</h3>
+        <p style="font-size:0.85rem;">স্বেচ্ছায় ৬ বার রক্তদান করে মানবতার সেবায় অনন্য অবদান রাখার জন্য সম্মাননা প্রদান করা হলো।</p>
+        <div style="margin:14px auto; width:110px; height:110px; border:2px solid #1e293b; border-radius:12px; display:grid; place-items:center; font-weight:700; font-size:0.8rem;">
+          QR CODE<br/>MBB-0148
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div id="loginModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3>🔐 লগইন / অ্যাকাউন্ট</h3>
+        <button class="close-btn" onclick="closeModal('loginModal')">✕</button>
+      </div>
+      <form class="form-grid" onsubmit="event.preventDefault(); alert('লগইন সফল হয়েছে!'); closeModal('loginModal');">
+        <input type="text" placeholder="মোবাইল নম্বর অথবা জিমেইল" required />
+        <input type="password" placeholder="পাসওয়ার্ড অথবা OTP কোড" required />
+        <button type="submit" class="btn btn-primary">লগইন করুন</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Sample Initial Data
+    const donors = [
+      { name: "তানভীর আহমেদ", group: "O-", division: "রংপুর", district: "রংপুর", upazila: "গঙ্গাচড়া", lastDate: "১০ মে ২০২৬", available: true, phone: "01711000001" },
+      { name: "সাদিয়া ইসলাম", group: "A+", division: "ঢাকা", district: "ঢাকা", upazila: "ধানমন্ডি", lastDate: "২০ জুন ২০২৬", available: true, phone: "01711000002" },
+      { name: "মাহমুদুল হাসান", group: "B+", division: "চট্টগ্রাম", district: "চট্টগ্রাম", upazila: "পাঁচলাইশ", lastDate: "০২ অক্টোবর ২০২৬", available: false, phone: "01711000003" },
+      { name: "রাফিউজ্জামান", group: "AB+", division: "রংপুর", district: "রংপুর", upazila: "সদর", lastDate: "১২ এপ্রিল ২০২৬", available: true, phone: "01711000004" }
+    ];
+
+    const emergencies = [
+      { patient: "আব্দুল করিম", group: "O+", bags: 2, hospital: "রংপুর মেডিকেল কলেজ হাসপাতাল", district: "রংপুর", upazila: "সদর", urgency: "অতি জরুরি", phone: "01811000001", note: "জরুরি অপারেশনের জন্য রক্ত প্রয়োজন" },
+      { patient: "ফাতেমা বেগম", group: "B-", bags: 1, hospital: "ঢাকা মেডিকেল কলেজ হাসপাতাল", district: "ঢাকা", upazila: "শাহবাগ", urgency: "আজকের মধ্যে", phone: "01811000002", note: "থ্যালাসেমিয়া রোগী" }
+    ];
+
+    let selectedGroup = "ALL";
+
+    // Render Donors
+    function renderDonors() {
+      const divVal = document.getElementById("filterDivision").value.trim();
+      const distVal = document.getElementById("filterDistrict").value.trim().toLowerCase();
+      const upaVal = document.getElementById("filterUpazila").value.trim().toLowerCase();
+
+      const filtered = donors.filter(d => {
+        const matchGroup = selectedGroup === "ALL" || d.group === selectedGroup;
+        const matchDiv = !divVal || d.division === divVal;
+        const matchDist = !distVal || d.district.toLowerCase().includes(distVal);
+        const matchUpa = !upaVal || d.upazila.toLowerCase().includes(upaVal);
+        return matchGroup && matchDiv && matchDist && matchUpa;
+      });
+
+      const container = document.getElementById("donorList");
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card" style="text-align:center; color:var(--muted);">কোনো রক্তদাতা পাওয়া যায়নি।</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(d => `
+        <div class="donor-card">
+          <div class="donor-left">
+            <div class="group-badge">${d.group}</div>
+            <div class="donor-info">
+              <h4>${d.name}</h4>
+              <p>${d.upazila}, ${d.district} (${d.division})</p>
+              <p>শেষ রক্তদান: ${d.lastDate}</p>
+              <span class="status-pill ${d.available ? '' : 'busy'}">
+                ${d.available ? '● Available' : '● Resting'}
+              </span>
+            </div>
+          </div>
+          <a href="tel:${d.phone}" class="call-btn">📞 কল</a>
+        </div>
+      `).join("");
+    }
+
+    // Render Emergencies
+    function renderEmergencies() {
+      const html = emergencies.map(e => `
+        <div class="card req-card">
+          <div class="req-header">
+            <strong>🩸 ${e.group} (${e.bags} ব্যাগ) — ${e.patient}</strong>
+            <span class="urgent-tag">${e.urgency}</span>
+          </div>
+          <p style="font-size:0.85rem;">🏥 ${e.hospital}</p>
+          <p style="font-size:0.82rem; color:var(--muted);">📍 ${e.upazila}, ${e.district} • ${e.note}</p>
+          <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:0.82rem; font-weight:600;">যোগাযোগ: ${e.phone}</span>
+            <a href="tel:${e.phone}" class="call-btn">📞 কল করুন</a>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("emergencyList").innerHTML = html;
+      document.getElementById("homeEmergencyPreview").innerHTML = html;
+      document.getElementById("statEmergency").textContent = String(emergencies.length).padStart(2, "0");
+    }
+
+    // Group Chip Selection
+    document.getElementById("bloodGroupFilter").addEventListener("click", (e) => {
+      if (!e.target.classList.contains("chip")) return;
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      e.target.classList.add("active");
+      selectedGroup = e.target.dataset.group;
+      renderDonors();
+    });
+
+    ["filterDivision", "filterDistrict", "filterUpazila"].forEach(id => {
+      document.getElementById(id).addEventListener("input", renderDonors);
+    });
+
+    // Register New Donor
+    document.getElementById("donorRegForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      donors.unshift({
+        name: document.getElementById("regName").value,
+        phone: document.getElementById("regPhone").value,
+        group: document.getElementById("regGroup").value,
+        division: document.getElementById("regDivision").value,
+        district: document.getElementById("regDistrict").value,
+        upazila: document.getElementById("regUpazila").value,
+        lastDate: document.getElementById("regLastDate").value || "নতুন ডোনার",
+        available: true
+      });
+      renderDonors();
+      e.target.reset();
+      closeModal("registerModal");
+      alert("অভিনন্দন! রক্তদাতা হিসেবে আপনার নিবন্ধন সফল হয়েছে।");
+    });
+
+    // Submit Emergency Request
+    document.getElementById("emergencyForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      emergencies.unshift({
+        patient: document.getElementById("reqPatient").value,
+        group: document.getElementById("reqGroup").value,
+        bags: document.getElementById("reqBags").value,
+        hospital: document.getElementById("reqHospital").value,
+        district: document.getElementById("reqDistrict").value,
+        upazila: document.getElementById("reqUpazila").value,
+        phone: document.getElementById("reqPhone").value,
+        urgency: document.getElementById("reqUrgency").value,
+        note: document.getElementById("reqNote").value || "জরুরি রক্ত প্রয়োজন"
+      });
+      renderEmergencies();
+      e.target.reset();
+      alert("জরুরি রক্তের অনুরোধ প্রকাশিত হয়েছে!");
+    });
+
+    // Availability Switch
+    document.getElementById("availabilityToggle").addEventListener("change", (e) => {
+      const badge = document.getElementById("myStatusBadge");
+      if (e.target.checked) {
+        badge.textContent = "Available for Donation";
+        badge.classList.remove("busy");
+      } else {
+        badge.textContent = "Currently Unavailable";
+        badge.classList.add("busy");
+      }
+    });
+
+    // Navigation & Modals
+    function switchView(viewId, btn) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById(viewId).classList.add("active");
+      document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    // Initial Render
+    renderDonors();
+    renderEmergencies();
+  </script>
+</body>
+</html>
